@@ -3,3 +3,40 @@ python = "^3.10"
 ruff = "^0.4.0"
 flake8 = "^7.0.0"
 pytest = "^8.2.0"
+
+# pyproject.toml
+[tool.ruff]
+# Файлы/директории, которые следует игнорировать полностью
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+]
+
+# Ограничения по длине строк (по желанию)
+line-length = 100
+
+# Включаем набор правил (плюс большинство правил flake8 автоматически)
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "C90", # complexity
+    "I",   # import sorting
+    "UP",  # upgrade syntax (e.g., replace `type: ignore`)
+]
+
+# Отключаем правила, которые конфликтуют с проектом
+ignore = [
+    "E501",          # line too long – handled глобально через line-length
+    "D203", "D212",  # docstring style (если используете flake8‑docstrings)
+]
+
+# Специфические игнорирования только для данного файла
+per-file-ignores = {
+    "src/domain/models.py" = [
+        "C901",   # слишком сложная функция/метод – не применимо к dataclass
+        "D",      # отключаем проверки docstring, если они из flake8‑docstrings
+    ],
+}

@@ -1,0 +1,28 @@
+# .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install ruff flake8 flake8-bandit flake8-docstrings
+
+      - name: Run Ruff
+        run: ruff check src/
+
+      - name: Run Flake8
+        run: flake8 src/

@@ -1,0 +1,5 @@
+# ruff.toml
+select = ["E", "F", "W", "C90"]
+ignore = ["E501"]          # пример: игнорировать слишком длинные строки (можно отключить)
+line-length = 120
+target-version = "py310"

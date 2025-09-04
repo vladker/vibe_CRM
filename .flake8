@@ -1,0 +1,19 @@
+[flake8]
+max-line-length = 100
+exclude =
+    .git,
+    __pycache__,
+    build,
+    dist
+
+# Плагины, которые нужны в проекте
+extend-select = B, D   # B – bandit (security), D – docstrings
+
+# Игнорируем отдельные коды для всего проекта
+ignore =
+    E203,      # whitespace before ':', конфликтует с black
+    W503,      # line break before binary operator
+
+# Специфические игнорирования только в models.py
+per-file-ignores =
+    src/domain/models.py: D100,D101,D102   ; отсутствие docstring‑ов у модуля/класса/метода
